@@ -214,13 +214,6 @@
             font-size: 13px;
         }
 
-        /* the reCAPTCHA iframe is a fixed 304px wide; scale it to fit the card */
-        .hxq-body .g-recaptcha {
-            transform: scale(.86);
-            transform-origin: 0 0;
-            height: 68px;
-        }
-
         /* ---- modal ---- */
         .hxq-modal {
             position: fixed;
@@ -489,11 +482,6 @@
             font-size: 11.5px;
         }
 
-        .hxq-body .g-recaptcha {
-            transform: scale(.78);
-            height: 62px;
-        }
-
         .hxq-submit {
             padding: 11px;
             font-size: 14.5px;
@@ -640,12 +628,6 @@
                 border-radius: 8px;
             }
 
-            .hxq-body .g-recaptcha {
-                transform: scale(.76);
-                transform-origin: 0 0;
-                height: 60px;
-            }
-
             .hxq-submit {
                 padding: 12px;
                 font-size: 14px;
@@ -654,18 +636,167 @@
         }
 
         @media (max-width: 359px) {
-            .hxq-body .g-recaptcha {
-                transform: scale(.68);
-                transform-origin: 0 0;
-                height: 54px;
-            }
-
             .hxq-strip__item {
                 font-size: 10px;
             }
 
             .hxq-action {
                 font-size: 10px;
+            }
+        }
+        /* ============ bottom quick-action bar ============
+           Download Price Sheet, phone, Brochure, Call and WhatsApp, pinned to
+           the bottom of the viewport. --hx-ctabar-h is reserved at the page
+           bottom and subtracted from the sticky enquiry card's height so
+           nothing ends up hidden behind the bar. */
+        :root {
+            --hx-ctabar-h: 58px;
+        }
+
+        body {
+            padding-bottom: calc(var(--hx-ctabar-h) + env(safe-area-inset-bottom, 0px));
+        }
+
+        .hx-ctabar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 55;
+            background: linear-gradient(165deg, #E8C55C 0%, #DAA520 55%, #B8860B 100%);
+            border-top: 3px solid #2B2000;
+            box-shadow: 0 -8px 24px rgba(43, 32, 0, .22);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            font-family: var(--font-body, "Mulish", system-ui, sans-serif);
+        }
+
+        .hx-ctabar__inner {
+            max-width: 80rem;
+            margin: 0 auto;
+            /* right padding keeps the row clear of the round chat button */
+            padding: 0 96px 0 16px;
+            height: var(--hx-ctabar-h);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hx-ctabar__item {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 40px;
+            padding: 0 10px;
+            border: 1px solid rgba(43, 32, 0, .14);
+            border-radius: 8px;
+            background: #fff;
+            color: #2B2000;
+            font-size: 13.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(43, 32, 0, .12);
+            transition: transform .2s ease, color .2s ease, box-shadow .2s ease;
+        }
+
+        .hx-ctabar__item i {
+            font-size: 15px;
+        }
+
+        .hx-ctabar__item:hover {
+            transform: translateY(-1px);
+            color: #8B6508;
+            box-shadow: 0 6px 14px rgba(43, 32, 0, .18);
+        }
+
+        .hx-ctabar__item--wa i {
+            color: #128C7E;
+        }
+
+        .hx-ctabar__item--wa:hover {
+            color: #128C7E;
+        }
+
+        .hx-ctabar__item--bob {
+            animation: hxBtnBob 2.2s ease-in-out infinite;
+        }
+
+        .hx-ctabar__item--bob:hover {
+            animation-play-state: paused;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hx-ctabar__item--bob {
+                animation: none;
+            }
+        }
+
+        /* Chat launcher, its nudge and its window sit above the bar. */
+        #hx-chat-btn {
+            bottom: calc(var(--hx-ctabar-h) + 14px) !important;
+        }
+
+        #hx-nudge,
+        #hx-chat {
+            bottom: calc(var(--hx-ctabar-h) + 84px) !important;
+        }
+
+        #hx-chat {
+            max-height: calc(100vh - var(--hx-ctabar-h) - 176px) !important;
+        }
+
+        /* Sticky enquiry card: stop short of the bar. Scoped to where the card
+           is actually pinned, so the "natural height" rules above still win. */
+        @media (min-width: 1024px) and (min-height: 621px) {
+            .hxq-sticky {
+                max-height: calc(100vh - var(--hx-header-h, 72px) - var(--hx-ctabar-h) - 28px);
+            }
+
+            :root {
+                --hx-panel-h: min(540px, calc(100vh - var(--hx-header-h, 72px) - var(--hx-ctabar-h) - 48px));
+            }
+        }
+
+        @media (max-width: 767px) {
+            :root {
+                --hx-ctabar-h: 56px;
+            }
+
+            .hx-ctabar__inner {
+                padding: 0 8px;
+                gap: 6px;
+            }
+
+            /* The Call button covers the number on small screens. */
+            .hx-ctabar__item--phone {
+                display: none;
+            }
+
+            .hx-ctabar__item {
+                flex-direction: column;
+                gap: 2px;
+                height: 44px;
+                padding: 0 4px;
+                font-size: 11px;
+            }
+
+            .hx-ctabar__item i {
+                font-size: 15px;
+            }
+
+            /* Bar spans the full width here, so the chat button rides above it. */
+            #hx-chat-btn {
+                bottom: calc(var(--hx-ctabar-h) + 10px) !important;
+            }
+
+            /* Full-screen chat on phones covers the bar; keep it full height. */
+            #hx-chat {
+                bottom: 0 !important;
+                max-height: none !important;
+                z-index: 61;
             }
         }
     </style>
