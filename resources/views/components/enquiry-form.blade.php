@@ -5,7 +5,7 @@
     is namespaced with $uid to keep ids unique and <label for> associations
     correct. Moved here from includes/property-enquiry-form.blade.php.
 
-    Required by PropertyInquiryController@store: name, phone, terms, recaptcha.
+    Required by PropertyInquiryController@store: name, phone, terms.
     email is optional; country_code is prepended to phone server-side.
 
     `intent` tells the controller what the visitor was actually after. "brochure"
@@ -84,11 +84,6 @@
             <span>I agree to the <a href="#">terms and conditions</a></span>
         </label>
         @error('terms')
-            <p class="hxq-err">{{ $message }}</p>
-        @enderror
-
-        <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
-        @error('g-recaptcha-response')
             <p class="hxq-err">{{ $message }}</p>
         @enderror
 

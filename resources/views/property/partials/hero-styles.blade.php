@@ -127,8 +127,10 @@
 
             /* Scoped to .hxq-sticky on purpose: the enquiry MODAL reuses
                .hxq-card, and a fixed height there would crop the popup. */
+            /* A cap, not a fixed height: the quick actions moved to the bottom
+               bar, and a fixed height left a block of empty white under the form. */
             .hxq-sticky .hxq-card {
-                height: var(--hx-panel-h);
+                max-height: var(--hx-panel-h);
                 display: flex;
                 flex-direction: column;
             }

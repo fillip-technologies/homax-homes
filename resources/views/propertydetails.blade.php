@@ -338,12 +338,6 @@
 
 
 
-    @push('scripts')
-        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    @endpush
-
-
-
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-16">
 
         @include('property.partials.gallery-script')
@@ -829,38 +823,47 @@
         <aside class="hx-shell__aside" aria-label="Enquiry">
             <div id="enquiry" class="hxq-sticky">
                 <div class="hxq-card">
-                    <div class="hxq-strip">
-                        <button type="button" class="hxq-strip__item" data-hxq-open
-                            @if ($property->brochure || ($property->details && $property->details->contains(fn($d) => filled($d->document)))) data-hxq-heading="Download Price Sheet"
-                                data-hxq-submit-label="Download Now" data-hxq-intent="brochure" @endif>
-                            <i class="fa-solid fa-file-arrow-down"></i>
-                            <span>Download<br>Price Sheet</span>
-                        </button>
-
-                        <span class="hxq-strip__sep" aria-hidden="true"></span>
-
-                        <a href="tel:+919920685877" class="hxq-strip__item">
-                            <i class="fa-solid fa-phone-volume"></i>
-                            <span>+91 99206 85877</span>
-                        </a>
-                    </div>
-
-                    <div class="hxq-actions">
-                        {{-- Gated download: opens the enquiry form, and the
-                             controller hands back the PDF once the lead lands. --}}
-                        <a href="#enquiry" data-hxq-open data-hxq-heading="Download Brochure"
-                            data-hxq-submit-label="Download Now" data-hxq-intent="brochure"
-                            class="hxq-action hxq-action--bob"><i class="fa-solid fa-file-arrow-down"></i>Brochure</a>
-                        <a href="tel:+919920685877" class="hxq-action"><i class="fa-solid fa-phone"></i>Call</a>
-                        <a href="https://wa.me/919920685877" target="_blank" rel="noopener noreferrer"
-                            class="hxq-action hxq-action--wa"><i class="fa-brands fa-whatsapp"></i>WhatsApp</a>
-                    </div>
-
                     <x-enquiry-form :property="$property" uid="side" />
                 </div>
             </div>
         </aside>
     </div>{{-- /.hx-shell --}}
+
+    {{-- Quick actions, pinned to the bottom of the viewport on every property
+         page. These used to sit at the top of the gold enquiry card. The
+         [data-hxq-open] triggers open the shared enquiry modal, same as before. --}}
+    @php
+        $hasPriceSheet = $property->brochure || ($property->details && $property->details->contains(fn($d) => filled($d->document)));
+    @endphp
+    <div class="hx-ctabar" role="region" aria-label="Quick actions">
+        <div class="hx-ctabar__inner">
+            <button type="button" class="hx-ctabar__item" data-hxq-open
+                @if ($hasPriceSheet) data-hxq-heading="Download Price Sheet"
+                    data-hxq-submit-label="Download Now" data-hxq-intent="brochure" @endif>
+                <i class="fa-solid fa-file-arrow-down"></i>
+                <span>Price Sheet</span>
+            </button>
+            <a href="tel:+919920685877" class="hx-ctabar__item hx-ctabar__item--phone">
+                <i class="fa-solid fa-phone-volume"></i>
+                <span>+91 99206 85877</span>
+            </a>
+            <a href="#enquiry" data-hxq-open data-hxq-heading="Download Brochure"
+                data-hxq-submit-label="Download Now" data-hxq-intent="brochure"
+                class="hx-ctabar__item hx-ctabar__item--bob">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Brochure</span>
+            </a>
+            <a href="tel:+919920685877" class="hx-ctabar__item hx-ctabar__item--call">
+                <i class="fa-solid fa-phone"></i>
+                <span>Call</span>
+            </a>
+            <a href="https://wa.me/919920685877" target="_blank" rel="noopener noreferrer"
+                class="hx-ctabar__item hx-ctabar__item--wa">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+        </div>
+    </div>
 
     <!-- Modal -->
     <div id="modal" class="fixed inset-0 bg-black/40 backdrop-blur-xl flex justify-center items-center hidden z-50 p-2 sm:p-4">
