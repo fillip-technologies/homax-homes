@@ -111,10 +111,6 @@ class PropertyInquiryController extends Controller
             'detail_id' => 'nullable|integer',
         ];
 
-        if (config('services.recaptcha.secret_key')) {
-            $rules['g-recaptcha-response'] = 'required|recaptcha';
-        }
-
         $validator = Validator::make($request->all(), $rules);
 
         if ($validator->fails()) {
