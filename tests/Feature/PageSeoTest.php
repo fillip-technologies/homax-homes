@@ -49,7 +49,8 @@ class PageSeoTest extends TestCase
     public function test_admin_screens_open_for_every_page(): void
     {
         $this->actingAs($this->admin(), 'admin');
-        $this->get('/admin/page-seo')->assertOk()->assertSee('Search: Residential');
+        $this->get('/admin/page-seo')->assertOk()->assertSee('Search: Residential')
+            ->assertSee('>' . route('property.search', ['category' => 'residential']) . '</a>', false);
 
         foreach (array_keys(PageSeo::PAGES) as $page) {
             $this->get("/admin/page-seo/$page")->assertOk()->assertSee('Google preview');

@@ -40,7 +40,7 @@
                                     <tr>
                                         <td>
                                             <strong>{{ $seo->label }}</strong>
-                                            <div class="small text-muted">{{ \Illuminate\Support\Str::after($seo->url, url('/')) ?: '/' }}</div>
+                                            <div class="small"><a href="{{ $seo->url }}" target="_blank" rel="noopener" class="text-muted">{{ $seo->url }}</a></div>
                                         </td>
                                         <td>
                                             {{ $seo->meta_title ?: $seo->default_title }}
