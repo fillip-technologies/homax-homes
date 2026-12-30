@@ -397,7 +397,7 @@ class PublicSiteTest extends TestCase
         $home = $this->get('/')->assertOk();
         $expectedUrl = route('property.search', ['status' => 'ready-to-move']);
         $home->assertSee($expectedUrl, false);
-        $home->assertSee('Ready to Move Projects');
+        $home->assertSee('Your Dream Home is Ready. All That is Missing is You!');
 
         $search = $this->get($expectedUrl)->assertOk();
         $search->assertSee('Ready Villa');
