@@ -18,6 +18,7 @@ class UserPermission extends Model
         'manage_users',
         'blog',
         'careers',
+        'page_seo',
     ];
 
     /** Flags shown in the admin UI, with the sidebar section each one controls. */
@@ -30,6 +31,7 @@ class UserPermission extends Model
         'manage_users' => 'User Permissions',
         'blog' => 'Blog (posts & categories)',
         'careers' => 'Careers (job openings)',
+        'page_seo' => 'Page SEO',
     ];
 
     protected $casts = [
@@ -41,6 +43,7 @@ class UserPermission extends Model
         'manage_users' => 'boolean',
         'blog' => 'boolean',
         'careers' => 'boolean',
+        'page_seo' => 'boolean',
     ];
 
     public $timestamps = false;

@@ -231,6 +231,16 @@
                     </li>
                     @endif
 
+                    @if ($admin?->hasPermission('page_seo'))
+                    <li class="nav-item">
+                        <a href="{{ route('admin.page_seo.index') }}"
+                            class="nav-link {{ Request::is('admin/page-seo*') ? 'active' : '' }}">
+                            <i class="fas fa-search nav-icon"></i>
+                            <p>Page SEO</p>
+                        </a>
+                    </li>
+                    @endif
+
                     @if ($admin?->hasPermission('our_team'))
                     <li class="nav-item">
                         <a href="{{ route('our_team.index') }}"

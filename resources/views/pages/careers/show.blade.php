@@ -4,10 +4,7 @@
 @section('description', $opening->summary ?: 'Apply for the ' . $opening->title . ' role at Homax Homes.')
 @section('og_title', $opening->title . ' - Careers at Homax Homes')
 @section('og_description', $opening->summary ?: 'Apply for the ' . $opening->title . ' role at Homax Homes.')
-@section('og_url', url()->current())
 @section('og_type', 'website')
-@section('twitter_card', 'summary_large_image')
-@section('twitter_title', $opening->title . ' - Careers at Homax Homes')
 @section('canonical', $opening->url)
 
 @section('content')

@@ -73,9 +73,6 @@
                             </div>
                         </div>
 
-                        {{-- SEO fields hidden for now. Remove the comment markers to bring them back; the
-                             controller still accepts meta_title / meta_description, and the public page
-                             falls back to the title and excerpt.
                         <div class="card card-outline card-secondary">
                             <div class="card-header"><h3 class="card-title">SEO</h3></div>
                             <div class="card-body">
@@ -91,7 +88,6 @@
                                 </div>
                             </div>
                         </div>
-                        --}}
                     </div>
 
                     <!-- Side column -->

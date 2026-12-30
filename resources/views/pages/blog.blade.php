@@ -1,7 +1,5 @@
 @extends('layout.layout')
 
-@section('title', 'Blog | Homax Homes')
-@section('description', 'Real estate insights, buying guides and investment tips from Homax Homes.')
 
 @section('content')
     <div class="bg-white text-gray-700 font-sans overflow-x-hidden">

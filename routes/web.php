@@ -11,10 +11,12 @@ use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\JobApplicationController;
 use App\Http\Controllers\JobOpeningController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\PageSeoController;
 use App\Http\Controllers\PropertyDetailsController;
 use App\Http\Controllers\PropertyInquiryController;
 use App\Http\Controllers\PropertyListingController;
 use App\Http\Controllers\OurTeamController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SiteSettingController;
 use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\UserPermissionController;
@@ -23,6 +25,7 @@ use Illuminate\Support\Facades\Route;
         
 
 Route::get('/', [PropertyListingController::class, 'indexwelcome'])->name('home');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/site/hero', [SiteSettingController::class, 'hero'])->name('site.hero');
 Route::get('/search', [PropertyListingController::class, 'search'])->name('property.search');
 Route::post('/properties/{property}/inquiry', [PropertyInquiryController::class, 'store'])
@@ -173,6 +176,15 @@ Route::group(['prefix' => 'admin'], function () {
             Route::put('{opening}', [JobOpeningController::class, 'update'])->name('update');
             Route::put('{opening}/toggle', [JobOpeningController::class, 'toggle'])->name('toggle');
             Route::delete('{opening}', [JobOpeningController::class, 'destroy'])->name('destroy');
+        });
+
+        // SEO of the fixed public pages
+        Route::middleware('check.permission:page_seo')->prefix('page-seo')->name('admin.page_seo.')->group(function () {
+            Route::get('/', [PageSeoController::class, 'index'])->name('index');
+            Route::get('{page}', [PageSeoController::class, 'edit'])
+                ->whereIn('page', array_keys(\App\Models\PageSeo::PAGES))->name('edit');
+            Route::put('{page}', [PageSeoController::class, 'update'])
+                ->whereIn('page', array_keys(\App\Models\PageSeo::PAGES))->name('update');
         });
 
         // Our team

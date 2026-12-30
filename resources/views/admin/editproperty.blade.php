@@ -970,6 +970,14 @@
                                                                 placeholder="About the developer">{{ old('notes', $property->notes) }}</textarea>
                                                         </div>
 @include('admin.partials.keyfeatures-preview', ['field' => 'notes', 'heading' => 'About Developer'])
+<hr>
+<h5>SEO <small class="text-muted">(what Google shows for this property)</small></h5>
+@include('admin.partials.seo-fields', [
+    'model' => $property,
+    'defaultTitle' => $property->default_meta_title,
+    'defaultDescription' => $property->default_meta_description,
+    'previewUrl' => route('property.show', $property->slug ?: $property->id),
+])
                                                     </div>
                                                 </div>
                                             </div>

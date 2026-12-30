@@ -850,6 +850,14 @@
                                                         placeholder="About the developer"></textarea>
                                                 </div>
 @include('admin.partials.keyfeatures-preview', ['field' => 'notes', 'heading' => 'About Developer'])
+<hr>
+<h5>SEO <small class="text-muted">(what Google shows for this property)</small></h5>
+@include('admin.partials.seo-fields', [
+    'model' => new \App\Models\Property(),
+    'defaultTitle' => 'Defaults to the project name',
+    'defaultDescription' => 'Defaults to the start of the description',
+    'previewUrl' => url('/'),
+])
                                             </div>
                                         </div>
                                     </div>

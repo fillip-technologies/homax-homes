@@ -1,6 +1,5 @@
 @extends('layout.layout')
 
-@section('title', 'Homax Homes')
 @php
 $primaryColor = $primaryColor ?? '#DAA520'; // fallback
 

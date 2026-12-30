@@ -539,6 +539,11 @@ public function update(Request $request, $id)
             'airport_distance_km' => $validatedData['airport_distance_km'] ?? null,
             'custom_nearby_places' => $this->cleanCustomPlaces($validatedData['custom_places'] ?? []),
             'place_names' => $this->cleanPlaceNames($validatedData['place_names'] ?? []),
+
+            // SEO
+            'meta_title' => $validatedData['meta_title'] ?? null,
+            'meta_description' => $validatedData['meta_description'] ?? null,
+            'meta_keywords' => $validatedData['meta_keywords'] ?? null,
         ]);
 
         // Handle property details (configurations/units)
@@ -782,6 +787,11 @@ public function replaceImage(Request $request, $id)
                 'airport_distance_km' => $validatedData['airport_distance_km'] ?? null,
                 'custom_nearby_places' => $this->cleanCustomPlaces($validatedData['custom_places'] ?? []),
                 'place_names' => $this->cleanPlaceNames($validatedData['place_names'] ?? []),
+
+                // SEO
+                'meta_title' => $validatedData['meta_title'] ?? null,
+                'meta_description' => $validatedData['meta_description'] ?? null,
+                'meta_keywords' => $validatedData['meta_keywords'] ?? null,
 
                 // Ownership - assuming you'll use auth later
                 'user_id' => Auth::guard('admin')->user()->id  ?? 1, // Default to 1 if no auth
@@ -1057,6 +1067,9 @@ public function replaceImage(Request $request, $id)
             'project_status' => 'nullable|in:Upcoming,Pre-Launch,Under Construction,Early Possession,Ready to move',
             'notes' => 'nullable|string',
             'keyfeatures' => 'nullable|string',
+            'meta_title' => 'nullable|string|max:100',
+            'meta_description' => 'nullable|string|max:300',
+            'meta_keywords' => 'nullable|string|max:500',
             'similar_properties' => 'nullable|array',
             'similar_properties.*' => 'nullable|exists:full_property_schema,id',
             // Nearby Locations

@@ -1,6 +1,5 @@
 @extends('layout.layout')
 
-@section('title', 'Search Results')
 @section('head')
 @endsection
 

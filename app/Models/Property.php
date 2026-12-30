@@ -122,6 +122,11 @@ class Property extends Model
         'custom_nearby_places',
         'place_names',
 
+        // SEO (blank = built from the title and description)
+        'meta_title',
+        'meta_description',
+        'meta_keywords',
+
         // Ownership
         'user_id',
     ];
@@ -181,6 +186,20 @@ class Property extends Model
         'search', 'contact', 'about-us', 'our-team', 'join-us', 'associates-us',
         'chatbot', 'admin', 'properties', 'property', 'login', 'logout', 'dashboard', 'blog', 'careers'
     ];
+
+    /** Page title used when the SEO title is blank. */
+    public function getDefaultMetaTitleAttribute(): string
+    {
+        return Str::limit((string) $this->title, 60);
+    }
+
+    /** The start of the description as plain text, used when the SEO description is blank. */
+    public function getDefaultMetaDescriptionAttribute(): string
+    {
+        $text = html_entity_decode(strip_tags(str_replace('<', ' <', (string) $this->description)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        return Str::limit(Str::squish($text), 155);
+    }
 
     protected static function booted()
     {
