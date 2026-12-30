@@ -239,13 +239,6 @@
                             <p>Page SEO</p>
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a href="{{ route('admin.locations.index') }}"
-                            class="nav-link {{ Request::is('admin/locations*') ? 'active' : '' }}">
-                            <i class="fas fa-map-marker-alt nav-icon"></i>
-                            <p>Location Pages</p>
-                        </a>
-                    </li>
                     @endif
 
                     @if ($admin?->hasPermission('our_team'))

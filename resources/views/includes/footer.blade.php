@@ -70,18 +70,6 @@
       </div>
     </div>
 
-    @php $footerLocations = \App\Models\LocationPage::footerLinks(); @endphp
-    @if ($footerLocations->isNotEmpty())
-      <nav aria-label="Projects by location" style="margin-top:2.5rem">
-        <h3 class="font-semibold text-lg text-gray-300 mb-4">Projects by Location</h3>
-        <div style="display:flex;flex-wrap:wrap;gap:.25rem 1.75rem">
-          @foreach ($footerLocations as $footerLocation)
-            <a href="{{ $footerLocation->url }}" class="text-gray-400 hover:text-[#DAA520] transition duration-300 mb-2">{{ $footerLocation->title }}</a>
-          @endforeach
-        </div>
-      </nav>
-    @endif
-
     @php
       $fa = \App\Models\SiteSetting::footerAbout();
       $faNotices = array_values(array_filter($fa['notices'], fn ($n) => $n['title'] !== '' || $n['text'] !== ''));

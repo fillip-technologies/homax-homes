@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\PageSeo;
-use App\Support\Faqs;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
@@ -33,11 +32,22 @@ class PageSeoController extends Controller
             'meta_description' => 'nullable|string|max:300',
             'meta_keywords' => 'nullable|string|max:500',
             'og_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-        ] + Faqs::RULES, Faqs::MESSAGES);
+            'faqs' => 'nullable|array|max:30',
+            'faqs.*' => 'array',
+            'faqs.*.question' => 'nullable|required_with:faqs.*.answer|string|max:255',
+            'faqs.*.answer' => 'nullable|required_with:faqs.*.question|string|max:2000',
+        ], [
+            'faqs.*.question.required_with' => 'Every FAQ answer needs a question.',
+            'faqs.*.answer.required_with' => 'Every FAQ question needs an answer.',
+        ]);
 
         $seo = PageSeo::firstOrNew(['page' => $page]);
 
-        $data['faqs'] = Faqs::clean($data['faqs'] ?? null);
+        // Rows arrive in the order shown on screen; fully empty ones are dropped.
+        $data['faqs'] = collect($data['faqs'] ?? [])
+            ->filter(fn ($faq) => filled($faq['question'] ?? null))
+            ->map(fn ($faq) => ['question' => $faq['question'], 'answer' => $faq['answer']])
+            ->values()->all() ?: null;
         $data['noindex'] = $request->boolean('noindex');
 
         unset($data['og_image']);
