@@ -139,6 +139,32 @@ class PageSeoTest extends TestCase
         }
     }
 
+    public function test_status_filtered_search_pages_have_their_own_seo(): void
+    {
+        $url = '/search?category=residential&status=upcoming';
+        $canonical = route('property.search', ['category' => 'residential', 'status' => 'upcoming']);
+
+        // Until edited, the page shows the doc defaults and points Google at its own URL.
+        $this->get($url)->assertOk()
+            ->assertSee('<title>Upcoming Residential Projects in Navi Mumbai | Homax Homes</title>', false)
+            ->assertSee('<link rel="canonical" href="' . e($canonical) . '" />', false);
+
+        $this->get('/sitemap.xml')->assertOk()->assertSee('<loc>' . e($canonical) . '</loc>', false);
+
+        // Saved SEO and FAQs show on the status page only, not on the plain residential page.
+        $this->actingAs($this->admin(), 'admin')->put('/admin/page-seo/search-residential-upcoming', [
+            'meta_title' => 'Upcoming in NM',
+            'faqs' => [['question' => 'When do they launch?', 'answer' => 'Soon']],
+        ])->assertSessionHasNoErrors()->assertRedirect('/admin/page-seo/search-residential-upcoming');
+
+        $this->get($url)->assertOk()
+            ->assertSee('<title>Upcoming in NM</title>', false)
+            ->assertSeeInOrder(['id="faqs"', 'When do they launch?'], false);
+
+        $this->get('/search?category=residential')->assertOk()
+            ->assertDontSee('Upcoming in NM')->assertDontSee('id="faqs"', false);
+    }
+
     public function test_share_image_upload_and_removal(): void
     {
         $this->actingAs($this->admin(), 'admin');
