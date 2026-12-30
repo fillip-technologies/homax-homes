@@ -31,7 +31,7 @@ class UserPermission extends Model
         'manage_users' => 'User Permissions',
         'blog' => 'Blog (posts & categories)',
         'careers' => 'Careers (job openings)',
-        'page_seo' => 'Page SEO',
+        'page_seo' => 'Page SEO & Location Pages',
     ];
 
     protected $casts = [

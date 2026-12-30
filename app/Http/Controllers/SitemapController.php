@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\BlogPost;
 use App\Models\JobOpening;
+use App\Models\LocationPage;
 use App\Models\PageSeo;
 use App\Models\Property;
 
@@ -25,8 +26,12 @@ class SitemapController extends Controller
         $jobs = JobOpening::visible()->get(['id', 'slug', 'updated_at'])
             ->map(fn ($j) => ['loc' => $j->url, 'lastmod' => $j->updated_at]);
 
+        // Pages with nothing to list are noindex, so they stay out of the sitemap too.
+        $locations = LocationPage::visible()->get()->filter(fn ($l) => $l->properties()->exists())
+            ->map(fn ($l) => ['loc' => $l->url, 'lastmod' => $l->updated_at]);
+
         return response()
-            ->view('sitemap', ['urls' => $urls->concat($properties)->concat($posts)->concat($jobs)])
+            ->view('sitemap', ['urls' => $urls->concat($locations)->concat($properties)->concat($posts)->concat($jobs)])
             ->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 }

@@ -10,6 +10,7 @@ use App\Http\Controllers\CareerController;
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\JobApplicationController;
 use App\Http\Controllers\JobOpeningController;
+use App\Http\Controllers\LocationPageController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PageSeoController;
 use App\Http\Controllers\PropertyDetailsController;
@@ -58,6 +59,7 @@ Route::get('/about-us', [AboutMemberController::class, 'show'])->name('about');
 Route::get('/our-team', [PageController::class, 'ourteam'])->name('ourteam');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+Route::get('/locations/{slug}', [LocationPageController::class, 'show'])->name('locations.show');
 
 // Admin routes
 Route::group(['prefix' => 'admin'], function () {
@@ -176,6 +178,17 @@ Route::group(['prefix' => 'admin'], function () {
             Route::put('{opening}', [JobOpeningController::class, 'update'])->name('update');
             Route::put('{opening}/toggle', [JobOpeningController::class, 'toggle'])->name('toggle');
             Route::delete('{opening}', [JobOpeningController::class, 'destroy'])->name('destroy');
+        });
+
+        // Landing pages per area (same permission as Page SEO)
+        Route::middleware('check.permission:page_seo')->prefix('locations')->name('admin.locations.')->group(function () {
+            Route::get('/', [LocationPageController::class, 'index'])->name('index');
+            Route::get('create', [LocationPageController::class, 'create'])->name('create');
+            Route::post('/', [LocationPageController::class, 'store'])->name('store');
+            Route::get('{location}/edit', [LocationPageController::class, 'edit'])->name('edit');
+            Route::put('{location}', [LocationPageController::class, 'update'])->name('update');
+            Route::put('{location}/toggle', [LocationPageController::class, 'toggle'])->name('toggle');
+            Route::delete('{location}', [LocationPageController::class, 'destroy'])->name('destroy');
         });
 
         // SEO of the fixed public pages
