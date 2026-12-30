@@ -807,7 +807,7 @@ $heroUrl = \App\Models\SiteSetting::hero()['url'];
                     </a>
                 </h2>
                 <p class="text-[#5F6472] max-w-2xl text-base md:text-lg mt-4">
-                    Explore our selected real estate projects in prime locations.
+                    Discover Exceptional Real Estate in Navi Mumbai. Explore properties that create real possibilities.
                 </p>
             </div>
         </div>
@@ -977,11 +977,11 @@ $heroUrl = \App\Models\SiteSetting::hero()['url'];
                     <h2 class="text-4xl md:text-5xl text-[#111827] mb-4">
                         <a href="{{ route('property.search', ['status' => 'ready-to-move']) }}"
                             class="hover:text-[#DAA520] transition-colors duration-300">
-                            Ready to Move Projects
+                            Your Dream Home is Ready. All That is Missing is You!
                         </a>
                     </h2>
                     <p class="text-[#5F6472] text-lg">
-                        Ready-to-move homes you can walk into today, with no wait on possession.
+                        Explore ready-to-move new projects in Navi Mumbai and find your ideal space without the long wait. Compare our available options and take your step forward with a ready-to-use home for your new beginnings.
                     </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
@@ -1049,11 +1049,11 @@ $heroUrl = \App\Models\SiteSetting::hero()['url'];
                     <h2 class="text-4xl md:text-5xl text-[#111827] mb-4">
                         <a href="{{ route('property.search', ['trending' => 1]) }}"
                             class="hover:text-[#DAA520] transition-colors duration-300">
-                            Trending Projects
+                            Trending Projects in Navi Mumbai
                         </a>
                     </h2>
                     <p class="text-[#5F6472] text-lg">
-                        The projects buyers are looking at right now, picked by our team.
+                        Take a look at the residential &amp; commercial property in Navi Mumbai picked out by our experts, considering their location and the various facilities offered. Find some great properties to suit your requirements.
                     </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
@@ -1124,11 +1124,11 @@ $heroUrl = \App\Models\SiteSetting::hero()['url'];
                     <h2 class="text-4xl md:text-5xl text-[#111827] mb-4">
                         <a href="{{ route('property.search', ['verified' => 1]) }}"
                             class="hover:text-[#DAA520] transition-colors duration-300">
-                            Verified Projects
+                            Verified Projects in Navi Mumbai
                         </a>
                     </h2>
                     <p class="text-[#5F6472] text-lg">
-                        Projects our team has personally checked, so you can shortlist with confidence.
+                        Find genuine real estate projects in Navi Mumbai, all thoroughly researched by our team to enable you to make better decisions. Find out about the different real estate projects and choose the one that suits your needs.
                     </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
@@ -1201,17 +1201,17 @@ $heroUrl = \App\Models\SiteSetting::hero()['url'];
         <div class="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-18 lg:py-[72px]">
             <div class="lg:ml-[54%] lg:max-w-[620px]">
                 <p class="text-[12px] font-medium uppercase tracking-[4px] text-[#687386] mb-4">
-                    BUILDING BRIGHTER FUTURES
+                    Building A Brighter Future
                 </p>
                 <div class="w-20 h-0.5 bg-[#DAA520] mb-7"></div>
 
                 <h2 class="text-[32px] md:text-[38px] lg:text-[48px] leading-[1.12] text-[#111827] mb-6">
                     More Than a Home,<br>
-                    It's Where <span class="text-[#DAA520]">Life Happens.</span>
+                    It's Where <span class="text-[#DAA520]">Your Future Takes Shape.</span>
                 </h2>
 
                 <p class="text-[15px] md:text-[17px] leading-[1.6] text-[#5F6472] max-w-[560px] mb-10">
-                    Helping families discover spaces where comfort, connection and better living come together.
+                    Find your dream home and property in Navi Mumbai and experience the beauty of beautifully designed spaces that offer everything modern for an enhanced lifestyle. We help families find not only homes, but places where their dreams can flourish and memories are made.
                 </p>
 
                 <div class="grid grid-cols-1 min-[460px]:grid-cols-2 gap-5">
@@ -1440,8 +1440,7 @@ $heroUrl = \App\Models\SiteSetting::hero()['url'];
             <div class="mx-auto w-24 h-1.5 bg-gradient-to-r from-primary to-primary-dark rounded-full mb-8"></div>
             <div class="max-w-3xl mx-auto">
                 <p class="text-lg text-gray-600 mb-16">
-                    Move from project discovery to a confident home decision with a simple, guided process designed
-                    around clear information and practical support.
+                    Search, compare and list out unique and amazing properties and new projects in Navi Mumbai through an easy-to-use process. From exploring interesting properties to knowing the important information and making the right choice, let us help you make your home-buying experience smooth, easy, and enjoyable.
                 </p>
             </div>
 
