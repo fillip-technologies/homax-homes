@@ -1,21 +1,5 @@
 @extends('layout.layout')
 
-@section('title', 'Join Our Team')
-@section('description', 'Explore career opportunities with our real estate team.')
-@section('keywords', 'careers, jobs, real estate jobs, join our team')
-@section('author', 'Your Name')
-@section('og_title', 'Join Our Real Estate Team')
-@section('og_description', 'Exciting career opportunities in the real estate industry.')
-@section('og_image', asset('images/join-us.jpg'))
-@section('og_url', url()->current())
-@section('og_type', 'website')
-@section('twitter_card', 'summary_large_image')
-@section('twitter_title', 'Join Our Real Estate Team')
-@section('twitter_description', 'Discover rewarding career opportunities with us.')
-@section('twitter_image', asset('images/join-us.jpg'))
-@section('twitter_site', '@yourtwitterhandle')
-@section('twitter_creator', '@yourtwitterhandle')
-@section('canonical', url()->current())
 
 @section('content')
 <style>

@@ -1,8 +1,5 @@
 @extends('layout.layout')
 
-@section('title', 'About Us')
-@section('description', 'Learn about Homax Homes and meet the people behind it.')
-@section('canonical', url()->current())
 
 @section('content')
 @php

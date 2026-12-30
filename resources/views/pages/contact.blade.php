@@ -1,21 +1,5 @@
 @extends('layout.layout')
 
-@section('title', 'Contact Us')
-@section('description', 'Contact us for any enquiries or support.')
-@section('keywords', 'contact, support, enquiries')
-@section('author', 'Your Name')
-@section('og_title', 'Contact Us')
-@section('og_description', 'Get in touch with us for any questions or support.')
-@section('og_image', asset('images/contact.jpg'))
-@section('og_url', url()->current())
-@section('og_type', 'website')
-@section('twitter_card', 'summary_large_image')
-@section('twitter_title', 'Contact Us')
-@section('twitter_description', 'Reach out to us for any enquiries or support.')
-@section('twitter_image', asset('images/contact.jpg'))
-@section('twitter_site', '@yourtwitterhandle')
-@section('twitter_creator', '@yourtwitterhandle')
-@section('canonical', url()->current())
 
 
 @section('content')

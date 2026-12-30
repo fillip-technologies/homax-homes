@@ -1,16 +1,5 @@
 @extends('layout.layout')
 
-@section('title', 'Careers | Homax Homes')
-@section('description', 'Explore current job openings at Homax Homes and build your career in real estate.')
-@section('keywords', 'careers, jobs, real estate jobs, join our team, Homax Homes')
-@section('og_title', 'Careers at Homax Homes')
-@section('og_description', 'Explore current job openings and build your career in real estate.')
-@section('og_url', url()->current())
-@section('og_type', 'website')
-@section('twitter_card', 'summary_large_image')
-@section('twitter_title', 'Careers at Homax Homes')
-@section('twitter_description', 'Explore current job openings and build your career in real estate.')
-@section('canonical', route('careers'))
 
 @section('content')
 <style>

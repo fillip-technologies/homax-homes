@@ -1,31 +1,14 @@
 @extends('layout.layout')
 
-{{-- @section('title', '1 Home Page') --}}
-{{-- @section('title') --}}
-@section('title', \Illuminate\Support\Str::limit($property->title, 60))
-@section('description', \Illuminate\Support\Str::limit(strip_tags($property->description), 155))
-@section('keywords', implode(', ', array_slice($property->keywords ?? [], 0, 10)))
+@section('title', $property->meta_title ?: $property->default_meta_title)
+@section('description', $property->meta_description ?: $property->default_meta_description)
+@section('keywords', (string) $property->meta_keywords)
 @section('author', 'Homax Homes Team')
 
-@section('og_title', \Illuminate\Support\Str::limit($property->title, 60))
-@section('og_description', \Illuminate\Support\Str::limit(strip_tags($property->description), 200))
 @section('og_image', $featuredImage ? asset($featuredImage->image_path) : asset('assets/images/home.png'))
-@section('og_url', url()->current())
 @section('og_type', 'property')
-
-@section('twitter_card', 'summary_large_image')
-@section('twitter_title', \Illuminate\Support\Str::limit($property->title, 60))
-@section('twitter_description', \Illuminate\Support\Str::limit(strip_tags($property->description), 200))
-@section('twitter_image', $featuredImage ? asset($featuredImage->image_path) : asset('assets/images/home.png'))
-@section('twitter_site', '@HomaxHomes')
-@section('twitter_creator', '@HomaxHomes')
-
 @section('canonical', route('property.show', $property->slug ?: $property->id))
 @section('head')
-
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Elysian Estates - Premium Property Listings</title>
     @include('property.partials.head-styles')
 
 

@@ -1,6 +1,5 @@
 @extends('layout.layout')
 
-@section('title', 'About Our Team')
 @php
     $primaryColor = $primaryColor ?? '#000080'; // fallback
 @endphp
